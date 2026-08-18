@@ -1,0 +1,579 @@
+/* =========================================================
+   OKO Bills — theme tokens
+   Each theme overrides the same variable set, so adding a
+   new theme is just a new [data-theme="..."] block below.
+   ========================================================= */
+:root,
+[data-theme="light"] {
+  --bg: #f5f5f7;
+  --bg-grad: radial-gradient(1200px 600px at 50% -10%, #ffffff 0%, #f5f5f7 60%);
+  --card: #ffffff;
+  --card-paid: #eef0f3;
+  --text: #1d1d1f;
+  --text-dim: #6e6e73;
+  --accent: #0071e3;
+  --accent-soft: #e8f1fd;
+  --success: #2fb457;
+  --danger: #ff3b30;
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  --radius: 18px;
+  --due-urgent: #ff4d2e;
+  --due-soon: #ffb020;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0b0d;
+  --bg-grad: radial-gradient(1200px 600px at 50% -10%, #1b1b1f 0%, #0b0b0d 60%);
+  --card: #17171a;
+  --card-paid: #101012;
+  --text: #f5f5f7;
+  --text-dim: #98989f;
+  --accent: #0a84ff;
+  --accent-soft: #12233b;
+  --success: #30d158;
+  --danger: #ff453a;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --radius: 18px;
+}
+
+[data-theme="graphite"] {
+  --bg: #202124;
+  --bg-grad: linear-gradient(160deg, #2a2b2f 0%, #1a1b1e 100%);
+  --card: #2c2d31;
+  --card-paid: #232427;
+  --text: #e8e8ea;
+  --text-dim: #9a9ba0;
+  --accent: #8ab4f8;
+  --accent-soft: #2d3b52;
+  --success: #81c995;
+  --danger: #f28b82;
+  --border: rgba(255, 255, 255, 0.07);
+  --shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+  --radius: 16px;
+}
+
+[data-theme="mint"] {
+  --bg: #eefaf3;
+  --bg-grad: radial-gradient(1000px 500px at 50% -10%, #ffffff 0%, #e2f6ec 70%);
+  --card: #ffffff;
+  --card-paid: #dff2e7;
+  --text: #14342a;
+  --text-dim: #5a7d70;
+  --accent: #0aa06e;
+  --accent-soft: #d4f3e5;
+  --success: #0aa06e;
+  --danger: #e2603f;
+  --border: rgba(0, 60, 40, 0.1);
+  --shadow: 0 8px 30px rgba(10, 160, 110, 0.15);
+  --radius: 20px;
+}
+
+[data-theme="cabin"] {
+  --bg: #0c0a08;
+  --bg-grad: linear-gradient(180deg, rgba(8, 6, 4, 0.35) 0%, rgba(6, 5, 4, 0.6) 55%, rgba(4, 3, 2, 0.88) 100%),
+    url("assets/home-mountain.png");
+  --card: rgba(42, 30, 20, 0.55);
+  --card-paid: rgba(20, 16, 12, 0.55);
+  --text: #f5efe6;
+  --text-dim: #cbb89a;
+  --accent: #e0a458;
+  --accent-soft: rgba(224, 164, 88, 0.2);
+  --success: #4caf6d;
+  --danger: #ff5a4d;
+  --border: rgba(255, 224, 186, 0.2);
+  --shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
+  --radius: 20px;
+}
+[data-theme="cabin"] body {
+  background-size: cover;
+  background-position: center 65%;
+}
+[data-theme="cabin"] .card {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+[data-theme="cabin"] .topbar {
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+}
+
+[data-theme="oko"] {
+  --bg: #060608;
+  --bg-grad: radial-gradient(1200px 700px at 50% -20%, #141418 0%, #060608 65%);
+  --card: rgba(20, 20, 24, 0.72);
+  --card-paid: rgba(12, 12, 15, 0.72);
+  --text: #f3f3f5;
+  --text-dim: #8b8b93;
+  --accent: #e0263c;
+  --accent-soft: #2a0f13;
+  --success: #35c26a;
+  --danger: #e0263c;
+  --border: rgba(224, 38, 60, 0.18);
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  --radius: 16px;
+}
+
+/* ============================= base ============================= */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg-grad), var(--bg);
+  background-attachment: fixed;
+  transition: background 0.5s ease, color 0.35s ease;
+}
+
+/* ============================= top bar ============================= */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 28px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  padding-left: calc(28px + env(safe-area-inset-left));
+  padding-right: calc(28px + env(safe-area-inset-right));
+  backdrop-filter: saturate(180%) blur(20px);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.brand-o { color: var(--text); }
+.brand-eye {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin: 0 1px 0 -9px;
+  background: radial-gradient(circle at 50% 50%, #ff5a5a 0%, var(--accent) 55%, #5a0008 100%);
+  box-shadow: 0 0 8px var(--accent);
+  align-self: center;
+}
+.brand-rest { color: var(--text); }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.summary {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-picker { display: flex; align-items: center; gap: 8px; }
+.theme-label { font-size: 13px; color: var(--text-dim); }
+
+select {
+  appearance: none;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.2s ease;
+}
+.btn:active { transform: scale(0.96); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { filter: brightness(1.08); }
+
+/* ============================= board ============================= */
+.board {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  padding: 28px;
+  padding-bottom: calc(116px + env(safe-area-inset-bottom));
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ============================= card ============================= */
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  min-height: 118px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, background 0.35s ease, opacity 0.3s ease;
+}
+.card:hover { transform: translateY(-3px); }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.card-body { flex: 1; min-width: 0; }
+
+.card-name {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: text;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+.card-name[contenteditable="true"] {
+  border-bottom: 1px dashed var(--accent);
+}
+
+.card-due { margin: 0; font-size: 13px; color: var(--text-dim); }
+.card-amount {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* paid state: darken + strike, still readable */
+.card.paid { background: var(--card-paid); }
+.card.paid .card-name,
+.card.paid .card-due,
+.card.paid .card-amount {
+  color: var(--text-dim);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+/* toggle checkbox */
+.toggle {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.toggle:hover { border-color: var(--accent); }
+.card.paid .toggle {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+.toggle-check { transition: transform 0.2s ease; }
+.card.paid .toggle .toggle-check { transform: scale(1); }
+
+/* rewind + remove buttons */
+.rewind,
+.card-remove {
+  position: absolute;
+  top: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  border-radius: 8px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.rewind { left: 10px; font-size: 15px; padding: 3px 6px; }
+.card-remove { right: 10px; font-size: 20px; padding: 0 6px; }
+.card:hover .rewind,
+.card:hover .card-remove,
+.card:focus-within .rewind,
+.card:focus-within .card-remove { opacity: 1; }
+.rewind:hover { background: var(--accent-soft); color: var(--accent); }
+.card-remove:hover { color: var(--danger); }
+/* only show rewind when actually paid */
+.rewind { display: none; }
+.card.paid .rewind { display: block; }
+
+/* little pop when marked paid */
+@keyframes pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+.card.just-paid { animation: pop 0.35s ease; }
+
+/* ============================= due-date urgency ============================= */
+.card.due-soon {
+  border-color: var(--due-soon);
+  box-shadow: 0 0 0 1px var(--due-soon), 0 8px 22px rgba(255, 176, 32, 0.22);
+}
+.card.due-soon .card-due { color: var(--due-soon); font-weight: 600; }
+
+.card.due-urgent {
+  border-color: var(--due-urgent);
+  box-shadow: 0 0 0 1px var(--due-urgent), 0 8px 26px rgba(255, 77, 46, 0.28);
+  animation: urgentPulse 2s ease-in-out infinite;
+}
+.card.due-urgent .card-due { color: var(--due-urgent); font-weight: 700; }
+
+@keyframes urgentPulse {
+  0%, 100% { box-shadow: 0 0 0 1px var(--due-urgent), 0 8px 26px rgba(255, 77, 46, 0.28); }
+  50% { box-shadow: 0 0 0 1.5px var(--due-urgent), 0 10px 34px rgba(255, 77, 46, 0.45); }
+}
+
+/* ============================= bill category icons ============================= */
+.card-icon {
+  --icon-glow: rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  position: relative;
+  perspective: 300px;
+  box-shadow: 0 6px 16px var(--icon-glow), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  animation: iconPop 4.2s ease-in-out infinite;
+}
+.card-icon svg { width: 28px; height: 28px; display: block; }
+
+/* subtle theme wash on top of each icon's own category color —
+   only for the two photo/mood-driven themes, kept light on purpose */
+[data-theme="cabin"] .card-icon::after,
+[data-theme="oko"] .card-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* paid = calm & still, matches the dimmed/struck-through text treatment */
+.card.paid .card-icon { animation: none; filter: grayscale(45%) brightness(0.75); }
+.card.paid .card-icon svg { animation: none; }
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 6px 16px var(--icon-glow), inset 0 1px 1px rgba(255, 255, 255, 0.25); }
+  50% { box-shadow: 0 6px 24px var(--icon-glow), inset 0 1px 1px rgba(255, 255, 255, 0.35); }
+}
+@keyframes iconPop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes carWobble {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(-6deg) translateY(-2px); }
+  50% { transform: rotate(4deg); }
+  75% { transform: rotate(-2deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes gymWobble {
+  0% { transform: rotate(0); }
+  30% { transform: rotate(10deg); }
+  60% { transform: rotate(-8deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes phoneSpin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes spin360 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes wifiSweep {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.icon-rent { background: linear-gradient(135deg, #ffcf6b, #ff8a00); --icon-glow: rgba(255, 138, 0, 0.5); animation-delay: 0s; }
+
+.icon-car { background: linear-gradient(135deg, #ff5f5f, #3f3f46); --icon-glow: rgba(255, 79, 79, 0.45); animation-delay: 0.3s; }
+.card:hover .icon-car { animation: carWobble 0.5s ease; }
+
+.icon-insurance { background: linear-gradient(135deg, #60a5fa, #1e3a8a); --icon-glow: rgba(96, 165, 250, 0.5); animation-delay: 0.6s; }
+
+.icon-phone { background: linear-gradient(135deg, #6b7280, #111827); --icon-glow: rgba(148, 163, 184, 0.4); animation-delay: 0.9s; }
+.icon-phone svg { animation: phoneSpin 6s linear infinite; transform-style: preserve-3d; }
+
+.icon-icloud { background: linear-gradient(135deg, #7dd3fc, #0284c7); --icon-glow: rgba(56, 189, 248, 0.5); animation-delay: 1.2s; }
+.icon-icloud svg { animation: floatBob 3.4s ease-in-out infinite; }
+
+.icon-spotify { background: linear-gradient(135deg, #22c55e, #15803d); --icon-glow: rgba(34, 197, 94, 0.5); animation-delay: 1.5s; }
+.icon-spotify svg { animation: spin360 5s linear infinite; }
+
+.icon-chatgpt { background: linear-gradient(135deg, #34d399, #047857); --icon-glow: rgba(52, 211, 153, 0.5); animation-delay: 1.8s; }
+
+.icon-claude { background: linear-gradient(135deg, #f59e0b, #b45309); --icon-glow: rgba(245, 158, 11, 0.5); animation-delay: 2.1s; }
+
+.icon-internet { background: linear-gradient(135deg, #38bdf8, #0369a1); --icon-glow: rgba(56, 189, 248, 0.5); animation-delay: 2.4s; }
+.icon-internet .wifi-arc { animation: wifiSweep 1.8s ease-in-out infinite; }
+.icon-internet .wifi-arc:nth-of-type(1) { animation-delay: 0s; }
+.icon-internet .wifi-arc:nth-of-type(2) { animation-delay: 0.2s; }
+.icon-internet .wifi-arc:nth-of-type(3) { animation-delay: 0.4s; }
+
+.icon-gym { background: linear-gradient(135deg, #a78bfa, #4c1d95); --icon-glow: rgba(167, 139, 250, 0.5); animation-delay: 2.7s; }
+.card:hover .icon-gym { animation: gymWobble 0.5s ease; }
+
+.icon-default { background: linear-gradient(135deg, var(--accent), var(--accent)); --icon-glow: rgba(0, 0, 0, 0.3); filter: brightness(1.15); }
+
+/* ============================= OKO animated backdrop ============================= */
+.oko-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 22px;
+  pointer-events: none;
+}
+[data-theme="oko"] .oko-backdrop { display: flex; }
+
+.oko-badge {
+  --icon-glow: rgba(224, 38, 60, 0.45);
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #241417, #0b0607 70%);
+  box-shadow: 0 8px 24px var(--icon-glow), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  animation: glowPulse 5s ease-in-out infinite;
+}
+.oko-mark { width: 58px; height: 58px; }
+.eye-iris {
+  fill: #e0263c;
+  filter: drop-shadow(0 0 10px #e0263c);
+}
+.eye-pupil { fill: #120003; }
+.eye-tomoe circle { fill: #120003; }
+
+/* subtle breathing glow while active */
+@keyframes okoPulse {
+  0%, 100% { opacity: 0.55; filter: drop-shadow(0 0 8px #e0263c); }
+  50% { opacity: 1; filter: drop-shadow(0 0 22px #ff2740); }
+}
+@keyframes okoSpin {
+  from { transform: translate(126px, 110px) rotate(0deg); }
+  to   { transform: translate(126px, 110px) rotate(360deg); }
+}
+[data-theme="oko"] .oko-eye { animation: okoPulse 3.2s ease-in-out infinite; }
+[data-theme="oko"] .eye-tomoe { animation: okoSpin 8s linear infinite; transform-origin: center; }
+
+/* respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================= payday countdown bar ============================= */
+.payday-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  height: calc(84px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--border);
+}
+.payday-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 0%;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  opacity: 0.16;
+  transition: width 1s linear;
+}
+.payday-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.payday-icon-badge {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--success), #0f7a3e);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+.payday-icon-badge svg { width: 26px; height: 26px; }
+.payday-text { flex: 1; min-width: 0; }
+.payday-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+.payday-count {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.payday-date {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* empty state */
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-dim);
+  padding: 60px 20px;
+  font-size: 15px;
+}

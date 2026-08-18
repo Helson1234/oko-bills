@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OKO Bills</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- PWA / iOS home-screen app support -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0c0a08" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OKO Bills" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+</head>
+<body>
+  <!-- Small corner OKO eye mark (only visible on the OKO theme) -->
+  <div class="oko-backdrop" aria-hidden="true">
+    <div class="oko-badge">
+      <svg class="oko-mark" viewBox="0 0 100 100">
+        <g class="oko-eye" transform="translate(50,50)">
+          <circle r="30" class="eye-iris" />
+          <circle r="11" class="eye-pupil" />
+          <g class="eye-tomoe">
+            <circle cx="0" cy="-18" r="4" />
+            <circle cx="16" cy="9" r="4" />
+            <circle cx="-16" cy="9" r="4" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-o">O</span><span class="brand-eye"></span><span class="brand-rest">KO&nbsp;Bills</span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="summary" id="summary">$0 of $0 paid</div>
+
+      <label class="theme-picker">
+        <span class="theme-label">Theme</span>
+        <select id="themeSelect" aria-label="Choose theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="graphite">Graphite</option>
+          <option value="mint">Mint</option>
+          <option value="cabin">Cabin</option>
+          <option value="oko">OKO (animated)</option>
+        </select>
+      </label>
+
+      <button class="btn btn-primary" id="addBtn">+ Add bill</button>
+    </div>
+  </header>
+
+  <main class="board" id="board" aria-live="polite"></main>
+
+  <!-- Card template -->
+  <template id="cardTemplate">
+    <article class="card" tabindex="0">
+      <button class="rewind" title="Mark as unpaid" aria-label="Mark as unpaid">↺</button>
+      <div class="card-icon" aria-hidden="true"></div>
+      <div class="card-body">
+        <h2 class="card-name" title="Double-click to rename"></h2>
+        <p class="card-due"></p>
+        <p class="card-amount"></p>
+      </div>
+      <button class="toggle" role="switch" aria-checked="false" aria-label="Toggle paid">
+        <span class="toggle-check">✓</span>
+      </button>
+      <button class="card-remove" title="Delete bill" aria-label="Delete bill">×</button>
+    </article>
+  </template>
+
+  <script src="audio.js"></script>
+  <script src="confetti.js"></script>
+  <script src="payday.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Only succeeds on a secure origin (HTTPS, or the browser's own
+    // localhost) — silently skipped elsewhere, e.g. plain-HTTP LAN testing.
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
